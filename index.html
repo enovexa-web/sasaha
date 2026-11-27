@@ -338,88 +338,18 @@
             z-index: 1;
         }
 
-        /* Hero background slideshow: diagonal wipe + slow zoom + dots */
+        /* Hero background video (looping) */
         .hero-slides {
             position: absolute;
             inset: 0;
             z-index: 0;
             overflow: hidden;
+            background: #1a0a20;
         }
-
-        .hero-slide {
-            position: absolute;
-            inset: 0;
-            visibility: hidden;
-            z-index: 0;
-        }
-        .hero-slide .hero-bg {
-            position: absolute;
-            inset: 0;
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            background-color: #1a0a20;
-            will-change: transform;
-        }
-        .hero-slide:nth-child(1) .hero-bg { background-image: url('https://images.pexels.com/photos/7162984/pexels-photo-7162984.jpeg'); }
-        .hero-slide:nth-child(2) .hero-bg { background-image: url('https://images.pexels.com/photos/4063921/pexels-photo-4063921.jpeg'); }
-        .hero-slide:nth-child(3) .hero-bg { background-image: url('https://images.pexels.com/photos/6281468/pexels-photo-6281468.jpeg'); }
-
-        /* current slide is visible; the outgoing one stays underneath until the new one has wiped over it */
-        .hero-slide.active  { visibility: visible; z-index: 1; }
-        .hero-slide.leaving { visibility: visible; z-index: 0; }
-
-        /* slow zoom-in on the image while a slide is showing */
-        .hero-slide.active .hero-bg { animation: heroBgZoom 5.5s cubic-bezier(.2, .6, .3, 1) both; }
-        .hero-slide.first.active .hero-bg { animation-delay: 2.6s; } /* wait for the loading screen */
-        .hero-slide.leaving .hero-bg { transform: scale(1.1); }
-        @keyframes heroBgZoom { from { transform: scale(1); } to { transform: scale(1.1); } }
-
-        /* diagonal wipe: new slide is revealed from the top-left corner to the bottom-right */
-        .hero-slide.entering { z-index: 2; animation: heroWipeIn .85s cubic-bezier(.6, .05, .25, 1) .2s both; }
-        @keyframes heroWipeIn {
-            from { -webkit-clip-path: polygon(0 0, 0 0, 0 0); clip-path: polygon(0 0, 0 0, 0 0); }
-            to   { -webkit-clip-path: polygon(0 0, 200% 0, 0 200%); clip-path: polygon(0 0, 200% 0, 0 200%); }
-        }
-
-        /* light transparent layer sweeps across just ahead of the new slide */
-        .hero-wipe-accent {
-            position: absolute; inset: 0; z-index: 3;
-            background: rgba(255, 255, 255, .16);
-            pointer-events: none;
-            -webkit-clip-path: polygon(0 0, 0 0, 0 0, 0 0); clip-path: polygon(0 0, 0 0, 0 0, 0 0);
-        }
-        .hero-wipe-accent.run { animation: heroAccentWipe 1.5s cubic-bezier(.45, .05, .55, .95) both; }
-        @keyframes heroAccentWipe {
-            0%   { -webkit-clip-path: polygon(0 0, 0 0, 0 0, 0 0);             clip-path: polygon(0 0, 0 0, 0 0, 0 0); }
-            42%  { -webkit-clip-path: polygon(0 0, 200% 0, 0 200%, 0 0);       clip-path: polygon(0 0, 200% 0, 0 200%, 0 0); }
-            100% { -webkit-clip-path: polygon(200% 0, 200% 0, 0 200%, 0 200%); clip-path: polygon(200% 0, 200% 0, 0 200%, 0 200%); }
-        }
-
-        /* slide dots */
-        .hero-dots {
-            position: absolute;
-            left: 50%;
-            bottom: 28px;
-            transform: translateX(-50%);
-            z-index: 4;
-            display: flex;
-            gap: 10px;
-        }
-        .hero-dots button {
-            width: 11px; height: 11px;
-            border-radius: 50%;
-            border: 2px solid #fff;
-            background: transparent;
-            cursor: pointer;
-            padding: 0;
-            transition: background .3s;
-        }
-        .hero-dots button.active { background: #fff; }
-        .hero-dots button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-
-        @media (prefers-reduced-motion: reduce) {
-            .hero-slide.entering, .hero-wipe-accent.run, .hero-slide.active .hero-bg { animation: none !important; }
+        .hero-slides .hero-video {
+            position: absolute; inset: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
         }
 
         .hero-content {
@@ -702,9 +632,9 @@
             min-height: 620px;
             position: relative;
             overflow: hidden;
-            border-radius: 30px;
-            margin: 60px 30px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+            border-radius: 0;
+            margin: 60px 0;
+            box-shadow: none;
         }
 
         .why-bg-image {
@@ -714,7 +644,9 @@
             overflow: hidden;
         }
 
-        .why-bg-image img {
+        .why-bg-image img,
+        .why-bg-video,
+        .why-bg-image video {
             width: 100%;
             height: 100%;
             object-fit: cover;
@@ -724,7 +656,8 @@
             transition: transform 1.6s ease, opacity 1.6s ease;
         }
 
-        .why-bg-image.active img {
+        .why-bg-image.active img,
+        .why-bg-image.active video {
             transform: scale(1);
             opacity: 1;
         }
@@ -739,8 +672,8 @@
 
         .why-content {
             width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
+            max-width: none;
+            margin: 0;
             position: relative;
             z-index: 2;
         }
@@ -779,24 +712,24 @@
         .benefits-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
+            gap: 36px 48px;
         }
 
         .benefit-card {
-            background: rgba(255, 255, 255, 0.06);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 16px;
-            padding: 24px 22px;
+            background: none;
+            backdrop-filter: none;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            padding: 0;
             text-align: left;
-            transition: all 0.4s ease;
         }
 
         .benefit-card:hover {
-            background: rgba(255, 255, 255, 0.1);
-            border-color: rgba(196, 139, 214, 0.5);
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            background: none;
+            border: none;
+            transform: none;
+            box-shadow: none;
         }
 
         .benefit-card h3 {
@@ -830,7 +763,8 @@
             animation-delay: var(--d, 0s);
         }
 
-        .why-section.in-view .why-bg-image img {
+        .why-section.in-view .why-bg-image img,
+        .why-section.in-view .why-bg-image video {
             transform: scale(1);
         }
 
@@ -1573,7 +1507,7 @@
 
             .why-section {
                 padding: 40px 20px;
-                margin: 40px 15px;
+                margin: 40px 0;
                 min-height: auto;
             }
 
@@ -1730,6 +1664,60 @@
             body.menu-open .top-bar { opacity: 0; pointer-events: none; }
             body.menu-open .nav-logo-text { opacity: 0; visibility: hidden; }
         }
+    
+        /* ===== Services dropdown (click) ===== */
+        nav li.has-dropdown { position: relative; }
+        nav .dropdown-toggle { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+        nav .dropdown-toggle .caret { width: 10px; height: 10px; transition: transform 0.25s ease; }
+        nav li.has-dropdown.open > .dropdown-toggle { color: #5B1268; }
+        nav li.has-dropdown.open > .dropdown-toggle .caret { transform: rotate(180deg); }
+        nav .dropdown-menu {
+            position: absolute; top: calc(100% + 18px); left: 50%;
+            transform: translateX(-50%) translateY(8px);
+            min-width: 270px; padding: 10px; margin: 0;
+            list-style: none; display: block;
+            background: #fff; border: 1px solid #E3CCEA; border-radius: 16px;
+            box-shadow: 0 14px 40px rgba(91, 18, 104, 0.18);
+            opacity: 0; visibility: hidden; pointer-events: none;
+            transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+            z-index: 1100;
+        }
+        nav li.has-dropdown.open > .dropdown-menu {
+            opacity: 1; visibility: visible; pointer-events: auto;
+            transform: translateX(-50%) translateY(0);
+        }
+        nav .dropdown-menu li { display: block; }
+        nav .dropdown-menu a {
+            display: block; padding: 11px 16px; border-radius: 10px;
+            font-size: 14.5px; color: #444; white-space: nowrap;
+        }
+        nav .dropdown-menu a::after { display: none; }
+        nav .dropdown-menu a:hover { background: #F6ECF8; color: #5B1268; }
+        nav .dropdown-menu .dropdown-all a { font-weight: 700; color: #5B1268; border-bottom: 1px solid #F0E2F3; border-radius: 10px 10px 0 0; margin-bottom: 4px; }
+
+        /* Mobile accordion */
+        .mobile-menu-content .m-caret { display: inline-block; width: 12px; height: 12px; margin-left: 8px; transition: transform 0.25s ease; vertical-align: middle; }
+        .mobile-menu-content li.m-open > .m-toggle .m-caret { transform: rotate(180deg); }
+        .mobile-menu-content .m-sub { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; padding-left: 14px; gap: 0; }
+        .mobile-menu-content li.m-open > .m-sub { max-height: 400px; }
+        .mobile-menu-content .m-sub li { border-bottom: none; }
+        .mobile-menu-content .m-sub a { font-size: 16px; font-weight: 500; padding: 10px 2px; color: #555; }
+    
+        /* ===== Hamburger: plain three black bars (no round button) ===== */
+        .hamburger, .hamburger:hover, .hamburger.active {
+            border: none !important;
+            background: transparent !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            width: 30px; height: 30px; gap: 5px;
+        }
+        .hamburger span {
+            width: 22px; height: 2px; background: #000 !important; border-radius: 2px;
+            box-shadow: none !important;
+        }
+        .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg) !important; }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg) !important; }
     </style>
 </head>
 <body>
@@ -1759,8 +1747,17 @@
         <ul>
             <li><a href="#">Home</a></li>
             <li><a href="about.html">About</a></li>
-            <li><a href="services.html">Services</a></li>
-            <li><a href="ourteam.html">Our Team</a></li>
+            <li class="has-dropdown">
+                <a href="services.html" class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">Services <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                <ul class="dropdown-menu">
+                    <li class="dropdown-all"><a href="services.html">All Services</a></li>
+                    <li><a href="daily-personal-activities.html">Daily Personal Activities</a></li>
+                    <li><a href="transport.html">Travel and Transport</a></li>
+                    <li><a href="group-shared-living.html">Group/Shared Living</a></li>
+                    <li><a href="community-participation.html">Community Participation</a></li>
+                    <li><a href="accommodation-support.html">Accommodation Support</a></li>
+                </ul>
+            </li>
             <li><a href="blogfaq.html">Blog/FAQ</a></li>
             <li><a href="contact.html">Contact</a></li>
         </ul>
@@ -1772,8 +1769,17 @@
             <ul>
                 <li><a href="index.html" onclick="closeMobileMenu()">Home</a></li>
                 <li><a href="about.html" onclick="closeMobileMenu()">About</a></li>
-                <li><a href="services.html" onclick="closeMobileMenu()">Services</a></li>
-                <li><a href="ourteam.html" onclick="closeMobileMenu()">Our Team</a></li>
+                <li class="m-has-sub">
+                    <a href="services.html" class="m-toggle" aria-expanded="false">Services <svg class="m-caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                    <ul class="m-sub">
+                        <li><a href="services.html" onclick="closeMobileMenu()">All Services</a></li>
+                        <li><a href="daily-personal-activities.html" onclick="closeMobileMenu()">Daily Personal Activities</a></li>
+                        <li><a href="transport.html" onclick="closeMobileMenu()">Travel and Transport</a></li>
+                        <li><a href="group-shared-living.html" onclick="closeMobileMenu()">Group/Shared Living</a></li>
+                        <li><a href="community-participation.html" onclick="closeMobileMenu()">Community Participation</a></li>
+                        <li><a href="accommodation-support.html" onclick="closeMobileMenu()">Accommodation Support</a></li>
+                    </ul>
+                </li>
                 <li><a href="blogfaq.html" onclick="closeMobileMenu()">Blog/FAQ</a></li>
                 <li><a href="contact.html" onclick="closeMobileMenu()">Contact</a></li>
             </ul>
@@ -1783,15 +1789,7 @@
     <!-- Hero Section -->
     <section class="hero" id="home">
         <div class="hero-slides">
-            <div class="hero-slide active first"><div class="hero-bg"></div></div>
-            <div class="hero-slide"><div class="hero-bg"></div></div>
-            <div class="hero-slide"><div class="hero-bg"></div></div>
-            <div class="hero-wipe-accent" aria-hidden="true"></div>
-        </div>
-        <div class="hero-dots" role="tablist" aria-label="Choose slide">
-            <button type="button" aria-label="Show slide 1" class="active"></button>
-            <button type="button" aria-label="Show slide 2"></button>
-            <button type="button" aria-label="Show slide 3"></button>
+            <video id="herovideo" class="hero-video" src="herovideo.mp4" muted loop playsinline preload="auto" aria-hidden="true"></video>
         </div>
         <div class="hero-content">
             <h1>SA SAHA CARE</h1>
@@ -1824,9 +1822,6 @@
             </div>
         </div>
 
-        <div class="service-badge">
-            <p>SERVICE 24/7</p>
-        </div>
     </section>
 
     <!-- Welcome / Introduction Section -->
@@ -1944,7 +1939,7 @@
     <!-- Why SA SAHA CARE Section -->
     <section class="why-section" id="why-section">
         <div class="why-bg-image">
-            <img src="nurse-child.png" alt="Caring nurse smiling with a young patient who has Down syndrome">
+            <video src="inde.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
         </div>
         <div class="why-content">
             <div class="why-tag why-anim" style="--d:0s">WHY CHOOSE US</div>
@@ -2005,7 +2000,7 @@
                 </div>
                 <div class="step reveal-fade" style="transition-delay: 0.15s;">
                     <div class="step-media">
-                        <img src="https://images.pexels.com/photos/7578798/pexels-photo-7578798.jpeg?auto=compress&cs=tinysrgb&w=800" alt="A support professional preparing a personalised support plan" loading="lazy">
+                        <img src="https://images.pexels.com/photos/8415703/pexels-photo-8415703.jpeg?auto=compress&cs=tinysrgb&w=800" alt="A support professional preparing a personalised support plan" loading="lazy">
                         <span class="step-badge">02</span>
                     </div>
                     <h3>Plan Your Support</h3>
@@ -2067,7 +2062,6 @@
                     <li><a href="index.html">Home</a></li>
                     <li><a href="about.html">About</a></li>
                     <li><a href="services.html">Services</a></li>  
-                    <li><a href="ourteam.html">Our Team</a></li>
                     <li><a href="blogfaq.html">Blog/FAQ</a></li>
                     <li><a href="contact.html">Contact</a></li>
                 </ul>
@@ -2075,11 +2069,11 @@
             <div class="footer-col-links">
                 <h4>Our Services</h4>
                 <ul>
-                    <li><a href="services.html">Daily Personal Activities</a></li>
-                    <li><a href="services.html">Travel and Transport</a></li>
-                    <li><a href="services.html">Group/Shared Living</a></li>
-                    <li><a href="services.html">Community Participation</a></li>
-                    <li><a href="services.html">Accommodation Support</a></li>
+                    <li><a href="daily-personal-activities.html">Daily Personal Activities</a></li>
+                    <li><a href="transport.html">Travel and Transport</a></li>
+                    <li><a href="group-shared-living.html">Group/Shared Living</a></li>
+                    <li><a href="community-participation.html">Community Participation</a></li>
+                    <li><a href="accommodation-support.html">Accommodation Support</a></li>
                 </ul>
             </div>
             <div class="footer-col-contact">
@@ -2167,41 +2161,44 @@
             io.observe(why);
         })();
 
-        // Hero slideshow: diagonal wipe, change every 4 seconds
+        // Hero background video (#herovideo): loops continuously, starts after the loading screen
         (function () {
-            const slides = document.querySelectorAll('.hero-slide');
-            const dots = document.querySelectorAll('.hero-dots button');
-            const accent = document.querySelector('.hero-wipe-accent');
-            if (!slides.length) return;
-            let current = 0, timer;
-
-            function runAccent() {
-                if (!accent) return;
-                accent.classList.remove('run'); void accent.offsetWidth; accent.classList.add('run');
+            const video = document.getElementById('herovideo');
+            if (!video) return;
+            setTimeout(() => {
+                const p = video.play();
+                if (p && p.catch) p.catch(() => {});
+            }, 2600);
+        })();
+    </script>
+    <script>
+        // Services dropdown (desktop) - opens on click
+        (function () {
+            var dd = document.querySelector('nav li.has-dropdown');
+            if (dd) {
+                var t = dd.querySelector('.dropdown-toggle');
+                t.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    var open = dd.classList.toggle('open');
+                    t.setAttribute('aria-expanded', open);
+                });
+                document.addEventListener('click', function (e) {
+                    if (!dd.contains(e.target)) { dd.classList.remove('open'); t.setAttribute('aria-expanded', 'false'); }
+                });
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape') { dd.classList.remove('open'); t.setAttribute('aria-expanded', 'false'); }
+                });
             }
-            function show(n) {
-                n = (n + slides.length) % slides.length;
-                if (n === current) return;
-                slides.forEach(s => s.classList.remove('leaving', 'entering', 'first'));
-                const old = slides[current], next = slides[n];
-                old.classList.remove('active');
-                old.classList.add('leaving');
-                dots[current].classList.remove('active');
-                current = n;
-                next.classList.add('active', 'entering');
-                runAccent();
-                dots[current].classList.add('active');
+            // Services accordion (mobile menu)
+            var m = document.querySelector('.mobile-menu-content li.m-has-sub');
+            if (m) {
+                var mt = m.querySelector('.m-toggle');
+                mt.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    var open = m.classList.toggle('m-open');
+                    mt.setAttribute('aria-expanded', open);
+                });
             }
-            slides.forEach(s => s.addEventListener('animationend', e => {
-                if (e.animationName !== 'heroWipeIn') return;
-                s.classList.remove('entering');
-                slides.forEach(o => { if (o !== s) o.classList.remove('leaving'); });
-            }));
-            function start() { clearInterval(timer); timer = setInterval(() => show(current + 1), 4000); }
-            dots.forEach((d, i) => d.addEventListener('click', () => { show(i); start(); }));
-
-            // hero fades in after the loading screen (~2.6s), so begin the cycle then
-            setTimeout(start, 2600);
         })();
     </script>
 </body>

@@ -202,7 +202,7 @@
             margin-top: 80px;
             scroll-margin-top: 100px;
             min-height: calc(100vh - 80px);
-            background: url('https://images.pexels.com/photos/6288113/pexels-photo-6288113.jpeg') center/cover no-repeat;
+            background: url('contact-hero.png') center/cover no-repeat;
             border-radius: 30px;
             margin: 130px 30px 30px;
             padding: 60px 40px;
@@ -472,6 +472,7 @@
         }
 
         .form-group input,
+        .form-group select,
         .form-group textarea {
             border: 1.5px solid #e0e0e0;
             border-radius: 10px;
@@ -485,10 +486,24 @@
         }
 
         .form-group input:focus,
+        .form-group select:focus,
         .form-group textarea:focus {
             outline: none;
             border-color: #5B1268;
         }
+
+        .form-group select {
+            appearance: none;
+            -webkit-appearance: none;
+            cursor: pointer;
+            padding-right: 44px;
+            background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%235B1268' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 16px center / 14px;
+        }
+
+        .form-group select:invalid { color: #8a8a8a; }
+        .form-group select option { color: #333; }
+        .form-group[hidden] { display: none; }
+        .form-group label .req { color: #5B1268; margin-left: 2px; }
 
         .contact-form .btn {
             border: none;
@@ -898,6 +913,12 @@
             padding-right: 60px !important;
         }
         .hero::before { border-radius: 0 !important; }
+        /* Hero image: darken the bright left side so the white text is readable */
+        .hero::before { background: linear-gradient(90deg, rgba(30, 6, 36, 0.8) 0%, rgba(30, 6, 36, 0.5) 40%, rgba(30, 6, 36, 0) 70%) !important; }
+        @media (max-width: 768px) {
+            .hero { align-items: flex-end !important; padding-bottom: 50px !important; }
+            .hero::before { background: linear-gradient(0deg, rgba(30, 6, 36, 0.85) 0%, rgba(30, 6, 36, 0.4) 55%, rgba(30, 6, 36, 0) 100%) !important; }
+        }
         @media (max-width: 768px) {
             .hero {
                 min-height: 100vh !important;
@@ -967,6 +988,60 @@
             body.menu-open .top-bar { opacity: 0; pointer-events: none; }
             body.menu-open .nav-logo-text { opacity: 0; visibility: hidden; }
         }
+    
+        /* ===== Services dropdown (click) ===== */
+        nav li.has-dropdown { position: relative; }
+        nav .dropdown-toggle { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+        nav .dropdown-toggle .caret { width: 10px; height: 10px; transition: transform 0.25s ease; }
+        nav li.has-dropdown.open > .dropdown-toggle { color: #5B1268; }
+        nav li.has-dropdown.open > .dropdown-toggle .caret { transform: rotate(180deg); }
+        nav .dropdown-menu {
+            position: absolute; top: calc(100% + 18px); left: 50%;
+            transform: translateX(-50%) translateY(8px);
+            min-width: 270px; padding: 10px; margin: 0;
+            list-style: none; display: block;
+            background: #fff; border: 1px solid #E3CCEA; border-radius: 16px;
+            box-shadow: 0 14px 40px rgba(91, 18, 104, 0.18);
+            opacity: 0; visibility: hidden; pointer-events: none;
+            transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+            z-index: 1100;
+        }
+        nav li.has-dropdown.open > .dropdown-menu {
+            opacity: 1; visibility: visible; pointer-events: auto;
+            transform: translateX(-50%) translateY(0);
+        }
+        nav .dropdown-menu li { display: block; }
+        nav .dropdown-menu a {
+            display: block; padding: 11px 16px; border-radius: 10px;
+            font-size: 14.5px; color: #444; white-space: nowrap;
+        }
+        nav .dropdown-menu a::after { display: none; }
+        nav .dropdown-menu a:hover { background: #F6ECF8; color: #5B1268; }
+        nav .dropdown-menu .dropdown-all a { font-weight: 700; color: #5B1268; border-bottom: 1px solid #F0E2F3; border-radius: 10px 10px 0 0; margin-bottom: 4px; }
+
+        /* Mobile accordion */
+        .mobile-menu-content .m-caret { display: inline-block; width: 12px; height: 12px; margin-left: 8px; transition: transform 0.25s ease; vertical-align: middle; }
+        .mobile-menu-content li.m-open > .m-toggle .m-caret { transform: rotate(180deg); }
+        .mobile-menu-content .m-sub { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; padding-left: 14px; gap: 0; }
+        .mobile-menu-content li.m-open > .m-sub { max-height: 400px; }
+        .mobile-menu-content .m-sub li { border-bottom: none; }
+        .mobile-menu-content .m-sub a { font-size: 16px; font-weight: 500; padding: 10px 2px; color: #555; }
+    
+        /* ===== Hamburger: plain three black bars (no round button) ===== */
+        .hamburger, .hamburger:hover, .hamburger.active {
+            border: none !important;
+            background: transparent !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            width: 30px; height: 30px; gap: 5px;
+        }
+        .hamburger span {
+            width: 22px; height: 2px; background: #000 !important; border-radius: 2px;
+            box-shadow: none !important;
+        }
+        .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg) !important; }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg) !important; }
     </style>
 </head>
 <body>
@@ -982,8 +1057,17 @@
         <ul class="nav-links">
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About</a></li>
-            <li><a href="services.html">Services</a></li>
-            <li><a href="ourteam.html">Our Team</a></li>
+            <li class="has-dropdown">
+                <a href="services.html" class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">Services <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                <ul class="dropdown-menu">
+                    <li class="dropdown-all"><a href="services.html">All Services</a></li>
+                    <li><a href="daily-personal-activities.html">Daily Personal Activities</a></li>
+                    <li><a href="transport.html">Travel and Transport</a></li>
+                    <li><a href="group-shared-living.html">Group/Shared Living</a></li>
+                    <li><a href="community-participation.html">Community Participation</a></li>
+                    <li><a href="accommodation-support.html">Accommodation Support</a></li>
+                </ul>
+            </li>
             <li><a href="blogfaq.html">Blog/FAQ</a></li>
             <li><a href="contact.html">Contact</a></li>
         </ul>
@@ -1000,8 +1084,17 @@
             <ul>
                 <li><a href="index.html" onclick="closeMobileMenu()">Home</a></li>
                 <li><a href="about.html" onclick="closeMobileMenu()">About</a></li>
-                <li><a href="services.html" onclick="closeMobileMenu()">Services</a></li>
-                <li><a href="ourteam.html" onclick="closeMobileMenu()">Our Team</a></li>
+                <li class="m-has-sub">
+                    <a href="services.html" class="m-toggle" aria-expanded="false">Services <svg class="m-caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                    <ul class="m-sub">
+                        <li><a href="services.html" onclick="closeMobileMenu()">All Services</a></li>
+                        <li><a href="daily-personal-activities.html" onclick="closeMobileMenu()">Daily Personal Activities</a></li>
+                        <li><a href="transport.html" onclick="closeMobileMenu()">Travel and Transport</a></li>
+                        <li><a href="group-shared-living.html" onclick="closeMobileMenu()">Group/Shared Living</a></li>
+                        <li><a href="community-participation.html" onclick="closeMobileMenu()">Community Participation</a></li>
+                        <li><a href="accommodation-support.html" onclick="closeMobileMenu()">Accommodation Support</a></li>
+                    </ul>
+                </li>
                 <li><a href="blogfaq.html" onclick="closeMobileMenu()">Blog/FAQ</a></li>
                 <li><a href="contact.html" onclick="closeMobileMenu()">Contact</a></li>
             </ul>
@@ -1069,29 +1162,66 @@
             <div class="contact-form-wrapper reveal-slide-right">
                 <h3>Send Us a Message</h3>
                 <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <label for="subject">How can we help you<span class="req">*</span></label>
+                        <select id="subject" name="subject" required>
+                            <option value="" disabled selected>--- Select Choice ---</option>
+                            <option>General enquiry</option>
+                            <option>Request a service</option>
+                            <option>Become a support worker</option>
+                            <option>Feedback or complaint</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
                     <div class="form-row">
                         <div class="form-group">
-                            <label for="fullName">Full Name</label>
-                            <input type="text" id="fullName" name="fullName" placeholder="Your name" required>
+                            <label for="fullName">Name<span class="req">*</span></label>
+                            <input type="text" id="fullName" name="fullName" placeholder="Enter Full Name" required>
                         </div>
                         <div class="form-group">
-                            <label for="phone">Phone</label>
-                            <input type="tel" id="phone" name="phone" placeholder="Your phone number">
+                            <label for="email">Email<span class="req">*</span></label>
+                            <input type="email" id="email" name="email" placeholder="Enter email" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Phone<span class="req">*</span></label>
+                            <input type="tel" id="phone" name="phone" placeholder="Enter phone" required>
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label for="email">Email</label>
-                        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                        <label for="service">Service<span class="req">*</span></label>
+                        <select id="service" name="service" required>
+                            <option value="" disabled selected>--- Select Service ---</option>
+                            <option>Daily Personal Activities</option>
+                            <option>Travel and Transport</option>
+                            <option>Group/Shared Living</option>
+                            <option>Community Participation</option>
+                            <option>Accommodation Support</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="serviceOtherGroup" hidden>
+                        <label for="serviceOther">Please specify<span class="req">*</span></label>
+                        <input type="text" id="serviceOther" name="serviceOther" placeholder="Tell us which service you need">
                     </div>
 
                     <div class="form-group">
-                        <label for="subject">Subject</label>
-                        <input type="text" id="subject" name="subject" placeholder="How can we help?">
+                        <label for="preferredContact">Preferred method of contact<span class="req">*</span></label>
+                        <select id="preferredContact" name="preferredContact" required>
+                            <option value="" disabled selected>--- Select Choice ---</option>
+                            <option>Phone</option>
+                            <option>Email</option>
+                            <option>SMS</option>
+                        </select>
                     </div>
 
                     <div class="form-group">
-                        <label for="message">Message</label>
+                        <label for="message">Message<span class="req">*</span></label>
                         <textarea id="message" name="message" rows="5" placeholder="Tell us a bit more..." required></textarea>
                     </div>
 
@@ -1117,7 +1247,6 @@
                     <li><a href="index.html">Home</a></li>
                     <li><a href="about.html">About</a></li>
                     <li><a href="services.html">Services</a></li>  
-                    <li><a href="ourteam.html">Our Team</a></li>
                     <li><a href="blogfaq.html">Blog/FAQ</a></li>
                     <li><a href="contact.html">Contact</a></li>
                 </ul>
@@ -1125,11 +1254,11 @@
             <div class="footer-col-links">
                 <h4>Our Services</h4>
                 <ul>
-                    <li><a href="services.html">Daily Personal Activities</a></li>
-                    <li><a href="services.html">Travel and Transport</a></li>
-                    <li><a href="services.html">Group/Shared Living</a></li>
-                    <li><a href="services.html">Community Participation</a></li>
-                    <li><a href="services.html">Accommodation Support</a></li>
+                    <li><a href="daily-personal-activities.html">Daily Personal Activities</a></li>
+                    <li><a href="transport.html">Travel and Transport</a></li>
+                    <li><a href="group-shared-living.html">Group/Shared Living</a></li>
+                    <li><a href="community-participation.html">Community Participation</a></li>
+                    <li><a href="accommodation-support.html">Accommodation Support</a></li>
                 </ul>
             </div>
             <div class="footer-col-contact">
@@ -1204,6 +1333,18 @@
 
         // Contact form submit -> api/send-email.php
         const contactForm = document.getElementById('contactForm');
+        (function () {
+            const svc = document.getElementById('service');
+            const grp = document.getElementById('serviceOtherGroup');
+            const other = document.getElementById('serviceOther');
+            if (!svc || !grp) return;
+            svc.addEventListener('change', function () {
+                const isOther = svc.value === 'Other';
+                grp.hidden = !isOther;
+                other.required = isOther;
+                if (!isOther) other.value = '';
+            });
+        })();
         if (contactForm) {
             const note = document.getElementById('formNote');
             const submitBtn = contactForm.querySelector('button[type="submit"]');
@@ -1223,5 +1364,35 @@
         }
     </script>
 
+    <script>
+        // Services dropdown (desktop) - opens on click
+        (function () {
+            var dd = document.querySelector('nav li.has-dropdown');
+            if (dd) {
+                var t = dd.querySelector('.dropdown-toggle');
+                t.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    var open = dd.classList.toggle('open');
+                    t.setAttribute('aria-expanded', open);
+                });
+                document.addEventListener('click', function (e) {
+                    if (!dd.contains(e.target)) { dd.classList.remove('open'); t.setAttribute('aria-expanded', 'false'); }
+                });
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape') { dd.classList.remove('open'); t.setAttribute('aria-expanded', 'false'); }
+                });
+            }
+            // Services accordion (mobile menu)
+            var m = document.querySelector('.mobile-menu-content li.m-has-sub');
+            if (m) {
+                var mt = m.querySelector('.m-toggle');
+                mt.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    var open = m.classList.toggle('m-open');
+                    mt.setAttribute('aria-expanded', open);
+                });
+            }
+        })();
+    </script>
 </body>
 </html>

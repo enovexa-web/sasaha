@@ -1074,6 +1074,66 @@
             body.menu-open .top-bar { opacity: 0; pointer-events: none; }
             body.menu-open .nav-logo-text { opacity: 0; visibility: hidden; }
         }
+
+        /* Read More button below each service list */
+        .services-readmore { display: inline-flex; align-items: center; gap: 10px; margin-top: 30px; padding: 14px 36px; border-radius: 40px; background: linear-gradient(135deg, #5B1268, #8A3A9E); color: #fff; font-weight: 700; font-size: 16px; text-decoration: none; box-shadow: 0 8px 18px rgba(91, 18, 104, 0.28); transition: transform 0.25s ease, box-shadow 0.25s ease; }
+        .services-readmore:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(91, 18, 104, 0.38); }
+        .services-readmore:focus-visible { outline: 3px solid #5B1268; outline-offset: 3px; }
+        @media (max-width: 768px) { .services-readmore { margin-top: 24px; padding: 12px 30px; font-size: 15px; } }
+    
+        /* ===== Services dropdown (click) ===== */
+        nav li.has-dropdown { position: relative; }
+        nav .dropdown-toggle { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+        nav .dropdown-toggle .caret { width: 10px; height: 10px; transition: transform 0.25s ease; }
+        nav li.has-dropdown.open > .dropdown-toggle { color: #5B1268; }
+        nav li.has-dropdown.open > .dropdown-toggle .caret { transform: rotate(180deg); }
+        nav .dropdown-menu {
+            position: absolute; top: calc(100% + 18px); left: 50%;
+            transform: translateX(-50%) translateY(8px);
+            min-width: 270px; padding: 10px; margin: 0;
+            list-style: none; display: block;
+            background: #fff; border: 1px solid #E3CCEA; border-radius: 16px;
+            box-shadow: 0 14px 40px rgba(91, 18, 104, 0.18);
+            opacity: 0; visibility: hidden; pointer-events: none;
+            transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+            z-index: 1100;
+        }
+        nav li.has-dropdown.open > .dropdown-menu {
+            opacity: 1; visibility: visible; pointer-events: auto;
+            transform: translateX(-50%) translateY(0);
+        }
+        nav .dropdown-menu li { display: block; }
+        nav .dropdown-menu a {
+            display: block; padding: 11px 16px; border-radius: 10px;
+            font-size: 14.5px; color: #444; white-space: nowrap;
+        }
+        nav .dropdown-menu a::after { display: none; }
+        nav .dropdown-menu a:hover { background: #F6ECF8; color: #5B1268; }
+        nav .dropdown-menu .dropdown-all a { font-weight: 700; color: #5B1268; border-bottom: 1px solid #F0E2F3; border-radius: 10px 10px 0 0; margin-bottom: 4px; }
+
+        /* Mobile accordion */
+        .mobile-menu-content .m-caret { display: inline-block; width: 12px; height: 12px; margin-left: 8px; transition: transform 0.25s ease; vertical-align: middle; }
+        .mobile-menu-content li.m-open > .m-toggle .m-caret { transform: rotate(180deg); }
+        .mobile-menu-content .m-sub { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; padding-left: 14px; gap: 0; }
+        .mobile-menu-content li.m-open > .m-sub { max-height: 400px; }
+        .mobile-menu-content .m-sub li { border-bottom: none; }
+        .mobile-menu-content .m-sub a { font-size: 16px; font-weight: 500; padding: 10px 2px; color: #555; }
+    
+        /* ===== Hamburger: plain three black bars (no round button) ===== */
+        .hamburger, .hamburger:hover, .hamburger.active {
+            border: none !important;
+            background: transparent !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            width: 30px; height: 30px; gap: 5px;
+        }
+        .hamburger span {
+            width: 22px; height: 2px; background: #000 !important; border-radius: 2px;
+            box-shadow: none !important;
+        }
+        .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg) !important; }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg) !important; }
     </style>
 </head>
 <body>
@@ -1089,8 +1149,17 @@
         <ul class="nav-links">
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About</a></li>
-            <li><a href="services.html">Services</a></li>
-            <li><a href="ourteam.html">Our Team</a></li>
+            <li class="has-dropdown">
+                <a href="services.html" class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">Services <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                <ul class="dropdown-menu">
+                    <li class="dropdown-all"><a href="services.html">All Services</a></li>
+                    <li><a href="daily-personal-activities.html">Daily Personal Activities</a></li>
+                    <li><a href="transport.html">Travel and Transport</a></li>
+                    <li><a href="group-shared-living.html">Group/Shared Living</a></li>
+                    <li><a href="community-participation.html">Community Participation</a></li>
+                    <li><a href="accommodation-support.html">Accommodation Support</a></li>
+                </ul>
+            </li>
             <li><a href="blogfaq.html">Blog/FAQ</a></li>
             <li><a href="contact.html">Contact</a></li>
         </ul>
@@ -1107,8 +1176,17 @@
             <ul>
                 <li><a href="index.html" onclick="closeMobileMenu()">Home</a></li>
                 <li><a href="about.html" onclick="closeMobileMenu()">About</a></li>
-                <li><a href="services.html" onclick="closeMobileMenu()">Services</a></li>
-                <li><a href="ourteam.html" onclick="closeMobileMenu()">Our Team</a></li>
+                <li class="m-has-sub">
+                    <a href="services.html" class="m-toggle" aria-expanded="false">Services <svg class="m-caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                    <ul class="m-sub">
+                        <li><a href="services.html" onclick="closeMobileMenu()">All Services</a></li>
+                        <li><a href="daily-personal-activities.html" onclick="closeMobileMenu()">Daily Personal Activities</a></li>
+                        <li><a href="transport.html" onclick="closeMobileMenu()">Travel and Transport</a></li>
+                        <li><a href="group-shared-living.html" onclick="closeMobileMenu()">Group/Shared Living</a></li>
+                        <li><a href="community-participation.html" onclick="closeMobileMenu()">Community Participation</a></li>
+                        <li><a href="accommodation-support.html" onclick="closeMobileMenu()">Accommodation Support</a></li>
+                    </ul>
+                </li>
                 <li><a href="blogfaq.html" onclick="closeMobileMenu()">Blog/FAQ</a></li>
                 <li><a href="contact.html" onclick="closeMobileMenu()">Contact</a></li>
             </ul>
@@ -1185,6 +1263,8 @@
                     </div>
                 </div>
             </div>
+
+            <a href="daily-personal-activities.html" class="services-readmore" aria-label="Read more about Daily Personal Activities">Read More <span aria-hidden="true">&rarr;</span></a>
         </div>
     </section>
 
@@ -1245,6 +1325,8 @@
                     </div>
                 </div>
             </div>
+
+            <a href="transport.html" class="services-readmore" aria-label="Read more about Travel and Transport">Read More <span aria-hidden="true">&rarr;</span></a>
         </div>
 
         <div class="services-left reveal-slide-left">
@@ -1314,6 +1396,8 @@
                     </div>
                 </div>
             </div>
+
+            <a href="group-shared-living.html" class="services-readmore" aria-label="Read more about Group/Shared Living">Read More <span aria-hidden="true">&rarr;</span></a>
         </div>
     </section>
 
@@ -1374,6 +1458,8 @@
                     </div>
                 </div>
             </div>
+
+            <a href="community-participation.html" class="services-readmore" aria-label="Read more about Community Participation">Read More <span aria-hidden="true">&rarr;</span></a>
         </div>
 
         <div class="services-left reveal-slide-left">
@@ -1443,6 +1529,8 @@
                     </div>
                 </div>
             </div>
+
+            <a href="accommodation-support.html" class="services-readmore" aria-label="Read more about Accommodation Support">Read More <span aria-hidden="true">&rarr;</span></a>
         </div>
     </section>
 
@@ -1472,7 +1560,6 @@
                     <li><a href="index.html">Home</a></li>
                     <li><a href="about.html">About</a></li>
                     <li><a href="services.html">Services</a></li>  
-                    <li><a href="ourteam.html">Our Team</a></li>
                     <li><a href="blogfaq.html">Blog/FAQ</a></li>
                     <li><a href="contact.html">Contact</a></li>
                 </ul>
@@ -1480,11 +1567,11 @@
             <div class="footer-col-links">
                 <h4>Our Services</h4>
                 <ul>
-                    <li><a href="services.html">Daily Personal Activities</a></li>
-                    <li><a href="services.html">Travel and Transport</a></li>
-                    <li><a href="services.html">Group/Shared Living</a></li>
-                    <li><a href="services.html">Community Participation</a></li>
-                    <li><a href="services.html">Accommodation Support</a></li>
+                    <li><a href="daily-personal-activities.html">Daily Personal Activities</a></li>
+                    <li><a href="transport.html">Travel and Transport</a></li>
+                    <li><a href="group-shared-living.html">Group/Shared Living</a></li>
+                    <li><a href="community-participation.html">Community Participation</a></li>
+                    <li><a href="accommodation-support.html">Accommodation Support</a></li>
                 </ul>
             </div>
             <div class="footer-col-contact">
@@ -1578,5 +1665,35 @@
             .forEach(el => revealObserver.observe(el));
     </script>
 
+    <script>
+        // Services dropdown (desktop) - opens on click
+        (function () {
+            var dd = document.querySelector('nav li.has-dropdown');
+            if (dd) {
+                var t = dd.querySelector('.dropdown-toggle');
+                t.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    var open = dd.classList.toggle('open');
+                    t.setAttribute('aria-expanded', open);
+                });
+                document.addEventListener('click', function (e) {
+                    if (!dd.contains(e.target)) { dd.classList.remove('open'); t.setAttribute('aria-expanded', 'false'); }
+                });
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape') { dd.classList.remove('open'); t.setAttribute('aria-expanded', 'false'); }
+                });
+            }
+            // Services accordion (mobile menu)
+            var m = document.querySelector('.mobile-menu-content li.m-has-sub');
+            if (m) {
+                var mt = m.querySelector('.m-toggle');
+                mt.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    var open = m.classList.toggle('m-open');
+                    mt.setAttribute('aria-expanded', open);
+                });
+            }
+        })();
+    </script>
 </body>
 </html>
